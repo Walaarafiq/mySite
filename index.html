@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="site-title">ولاء عايش - مهندسة حاسوب</title>
+<link rel="icon" href="images/logo.png" type="images/logo.png">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- AOS Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  margin:0; padding:0;
+  background:#111;
+  color:#fff;
+  scroll-behavior:smooth;
+  transition: all 0.5s ease;
+}
+@import url('https://fonts.googleapis.com/css2?family=Gulzar&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+
+/* .satisfy-regular {
+  font-family: "Satisfy", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.satisfy-regular>{
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+} */
+.gulzar-regular {
+  font-family: "Gulzar", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.satisfy-regular {
+  font-family: "Caveat", cursive;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* Navbar */
+.navbar { background:#111; }
+.navbar-brand { color:#ff6f61 !important; font-weight:bold; }
+.nav-link { color:#fff !important; transition:0.3s; }
+.nav-link:hover { color:#ff6f61 !important; }
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  /* background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('images/OIP.jpg') center/cover no-repeat; */
+  position:relative;
+}
+.hero h1 { font-size:3rem; color:#ff6f61; text-shadow:2px 2px 5px #000; transition:0.5s; }
+.hero p { font-size:1.2rem; margin-bottom:30px; color:#fff; text-shadow:1px 1px 3px #000; min-height:30px; transition:0.5s; }
+.btn-hero {
+  background:#ff6f61;
+  color:#fff;
+  border-radius:50px;
+  padding:12px 30px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.btn-hero:hover { background:#e65a4f; transform:scale(1.05); }
+.scroll-down { position:absolute; bottom:20px; font-size:2rem; color:#ff6f61; animation:bounce 2s infinite; }
+@keyframes bounce { 0%,100% { transform:translateY(0);} 50% { transform:translateY(15px);} }
+
+/* Sections */
+section { transition: all 0.5s ease; }
+
+/* About Section */
+#about { padding:60px 20px; background:#222; }
+#about h2 { color:#ff6f61; margin-bottom:30px; text-align:center; }
+#about p { color:#ccc; line-height:1.6; text-align:center; max-width:800px; margin:auto; }
+#about img { border-radius:15px; margin-top:20px; max-width:200px; display:block; margin:auto; }
+
+/* Projects Section */
+#projects { padding:60px 20px; background:#1c1c1c; }
+#projects h2 { color:#ff6f61; text-align:center; margin-bottom:50px; }
+.project-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.project-card {
+  background:#222;
+  border-radius:15px;
+  overflow:hidden;
+  position:relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card img { width:100%; height:200px; object-fit:cover; }
+.project-card .card-info { padding:15px; }
+.project-card h5 { color:#ff6f61; margin-bottom:10px; }
+.project-card p { color:#ccc; font-size:0.9rem; }
+.project-card .project-btn {
+  position:absolute;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:8px 20px;
+  background:#ff6f61;
+  border:none;
+  color:#fff;
+  border-radius:30px;
+  opacity:0;
+  transition:0.3s;
+  cursor:pointer;
+}
+.project-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(255,111,97,0.6); }
+.project-card:hover .project-btn { opacity:1; }
+
+/* Skills Section */
+#skills { padding:60px 20px; background:#222; }
+#skills h2 { color:#ff6f61; text-align:center; margin-bottom:50px; }
+.skill-badge {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#333;
+  color:#ff6f61;
+  border-radius:15px;
+  padding:20px;
+  min-width:120px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor:pointer;
+  margin:10px;
+}
+.custom-grey { color: #b0b0b0; }
+.skill-badge i { margin-bottom:8px; }
+.skill-badge:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(255,111,97,0.5); }
+
+/* Contact Section */
+#contact { padding:60px 20px; background:#111; }
+#contact h2 { color:#ff6f61; text-align:center; margin-bottom:30px; }
+.form-control { background:#222; border:none; color:#fff; }
+.form-control::placeholder { color:#bbb; }
+
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+#galaxy {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+.welcome-text {
+  font-size: 1.5rem;
+  color: #fff; /* غيري اللون حسب الخلفية */
+  margin-top: 10px;
+  font-weight: 400;
+  text-align: center;
+}
+#typing {
+  /* color: #f48fb1; */
+  background: linear-gradient(90deg, #ff6f61, #b388ff, #f48fb1);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-right: 2px solid #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: blinkCursor 0.8s infinite;
+}
+
+@keyframes blinkCursor {
+  from { border-color: transparent; }
+  to { border-color: #fff; }
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(52%) sepia(95%) saturate(7487%) hue-rotate(11deg) brightness(101%) contrast(104%);
+}
+
+/* Footer */
+footer { text-align:center; padding:20px; background:#111; color:#ff6f61; margin-top:20px; }
+</style>
+</head>
+ <header>
+    <h1 id="site-name">ولاء عايش</h1>
+  </header>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand satisfy-regular gulzar-regular" href="#" data-lang-ar="م.ولاء عايش" data-lang-en="eng.Walaa Ayesh">م.ولاء عايش</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#hero" data-lang-ar="الرئيسية" data-lang-en="Home">الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link" href="#about" data-lang-ar="عنّي" data-lang-en="About">عنّي</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects" data-lang-ar="مشاريعي" data-lang-en="Projects">مشاريعي</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills" data-lang-ar="مهاراتي" data-lang-en="Skills">مهاراتي</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact" data-lang-ar="تواصل معي" data-lang-en="Contact">تواصل معي</a></li>
+<li class="nav-item"><a class="nav-link" href="#" id="toggle-lang">EN</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <canvas id="galaxy"></canvas> <!-- خلفية المجرة -->
+  <div class="welcome-text">
+  <span id="typing"
+        data-lang-ar="مرحباً بك هنا، حيث أكتب الكود لأصنع تجربة فريدة"
+        data-lang-en="Welcome here, where I write code to craft a unique experience.">
+  </span>
+</div>
+    <h1 data-lang-ar="مرحبًا، أنا ولاء رفيق عايش" data-lang-en="Hi, I am Walaa Rafiq Ayash" data-aos="fade-up">ولاء رفيق عايش</h1>
+  <p id="dynamic-text" data-aos="fade-up" data-aos-delay="200"></p>
+  <a href="#projects" class="btn btn-hero" data-lang-ar="اكتشف مشاريعي" data-lang-en="Explore My Projects" data-aos="fade-up" data-aos-delay="400">اكتشف مشاريعي</a>
+  <div class="scroll-down"><i class="fa-solid fa-angle-down"></i></div>
+</section>
+
+
+<!-- About Section -->
+<section id="about">
+<div class="container">
+<h2 data-lang-ar="عنّي" data-lang-en="About Me" data-aos="fade-up">عنّي</h2>
+<p style="font-size: 20px;" data-lang-ar="مهندسة حاسوب شغوفة بتطوير واجهات ويب تفاعلية، أصنع تجارب رقمية تجمع بين الدقة والجمال أحب تحويل الأفكار إلى مساحات نابضة بالحياة، وأسعى دائماً لتعلم الجديد وترك بصمة رقمية ملهمة." 
+   data-lang-en="Walaa Rafiq Ayesh , A passionate computer engineer specializing in interactive web front-ends. I create digital experiences that blend precision with beauty, transforming ideas into vibrant spaces. Always eager to learn and grow, I aim to leave an inspiring digital footprint."
+   data-aos="fade-up" data-aos-delay="200">
+مهندسة حاسوب شغوفة بتطوير واجهات ويب تفاعلية، أصنع تجارب رقمية تجمع بين الدقة والجمال. أحب تحويل الأفكار إلى مساحات نابضة بالحياة، وأسعى دائماً لتلتطوير والتجديد وترك بصمة رقمية ملهمة.
+</p>
+<img src="images/lolol.jpeg" class="fade-in mt-3" alt="ولاء رفيق عايش" data-aos="zoom-in" data-aos-delay="400" style="border-radius: 50%; opacity: 0.6;  ">
+</div>
+</section>
+
+<!-- Projects Section -->
+<!-- Projects Section -->
+<section id="projects">
+  <div class="container">
+    <h2 data-lang-ar="مشاريعي" data-lang-en="Projects" data-aos="fade-up">مشاريعي</h2>
+    <div class="project-grid">
+      
+      <!-- Project 1 Card -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="images/l1.png" alt="مشروع 1">
+        <div class="card-info">
+          <h5 data-lang-ar="صفحة هبوط (أحمر شفاه)" data-lang-en="Landing Page-Lipstick">Landing Page (lipstick)</h5>
+          <p data-lang-ar="Front-End" data-lang-en="Front-End">Front-End</p>
+        </div>
+        <button class="project-btn" data-bs-toggle="modal" data-bs-target="#project1Modal" data-lang-ar="عرض المشروع" data-lang-en="View Project">عرض المشروع</button>
+      </div>
+      
+      <!-- Project 2 Card -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="images/1.png" alt="مشروع 2">
+        <div class="card-info">
+          <h5 data-lang-ar="متجر ملابس نسائية شتوية" data-lang-en="Clothes Store">متجر ملابس نسائية شتوية</h5>
+          <p data-lang-ar="Front-End" data-lang-en="Front-End">Front-End</p>
+        </div>
+        <button class="project-btn" data-bs-toggle="modal" data-bs-target="#project2Modal" data-lang-ar="عرض المشروع" data-lang-en="View Project">عرض المشروع</button>
+      </div>
+
+      <!-- Project 3 Card -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="images/11.png" alt="مشروع 3">
+        <div class="card-info">
+          <h5 data-lang-ar="لوحة تحكم" data-lang-en="Dashboard">لوحة تحكم</h5>
+          <p data-lang-ar="Front-End" data-lang-en="Front-End">Front-End</p>
+        </div>
+        <button class="project-btn" data-bs-toggle="modal" data-bs-target="#project3Modal" data-lang-ar="عرض المشروع" data-lang-en="View Project">عرض المشروع</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Project 1 Modal -->
+<div class="modal fade" id="project1Modal" tabindex="-1" aria-labelledby="project1ModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title" id="project1ModalLabel">مشروع 1</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Carousel -->
+        <div id="project1Carousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/l1.png" class="d-block w-100" alt="صورة 1">
+            </div>
+            <div class="carousel-item">
+              <img src="images/l2.png" class="d-block w-100" alt="صورة 2">
+            </div>
+            <div class="carousel-item">
+              <img src="images/l3.png" class="d-block w-100" alt="صورة 3">
+            </div>
+            <div class="carousel-item">
+              <img src="images/l4.png" class="d-block w-100" alt="صورة 4">
+            </div>
+            <div class="carousel-item">
+              <img src="images/l5.png" class="d-block w-100" alt="صورة 5">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#project1Carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#project1Carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <h5 style="color: #ff6f61;" data-lang-ar="صفحة هبوط" data-lang-en="Landing Page">صفحة هبوط</h5>
+        <p data-lang-ar="Landing Page  لعلامة تجارية متخصصة في مستحضرات التجميل. الهدف الأساسي من الصفحة هو عرض منتجات أحمر الشفاه بطريقة جذابة ومقنعة
+          ، مع التركيز على تحسين تجربة المستخدم وتشجيع عملية الشراء. يتميز المشروع بتصميم عصري وأنيق
+          ، مع لمسات تفاعلية تزيد من حيوية الموقع وتجعله يبدو احترافيًا ومتقنًا.
+  " 
+  data-lang-en="A landing page for a cosmetics brand. The main goal of the page is to showcase lipstick products in an attractive and persuasive way, focusing on enhancing the user experience and encouraging purchases. The project features a modern and elegant design, 
+  with interactive touches that add vibrancy to the site and make it look professional and well-crafted.">
+  Landing Page  لعلامة تجارية متخصصة في مستحضرات التجميل. الهدف الأساسي من الصفحة هو عرض منتجات أحمر الشفاه بطريقة جذابة ومقنعة
+          ، مع التركيز على تحسين تجربة المستخدم وتشجيع عملية الشراء. يتميز المشروع بتصميم عصري وأنيق، مع لمسات تفاعلية تزيد من حيوية الموقع وتجعله يبدو احترافيًا ومتقنًا.</p>
+        <ul>
+          <li>HTML، CSS</li>
+          <li>Bootstrap Library</li>
+          <li>JavaScript </li>
+        </ul>
+         <p style="color: #ff6f61;" data-lang-ar="الوظائف الرئيسية" data-lang-en="Core features">الوظائف الرئيسية:</p>
+        <ul>
+          <li data-lang-ar="عرض المنتجات" data-lang-en="show products">عرض المنتجات</li>
+          <li data-lang-ar="التصفح السهل" data-lang-en="Easy browsing">التصفح السهل</li>
+          <li data-lang-ar="" data-lang-en="An organized user interface with easy navigation between different sections">واجهة مستخدم منظمة وسهلة التنقل بين الأقسام المختلفة</li>
+          <li data-lang-ar="تصميم حديث" data-lang-en="Modern Flat">تصميم حديث</li>
+        </ul>
+
+        <p style="color: #ff6f61;" data-lang-ar="مميزات المشروع" data-lang-en="Project features">مميزات المشروع:</p>
+        <ul>
+          <li data-lang-ar=" تصميم حديث ومتجاوب مع مختلف أحجام الشاشات" data-lang-en="A modern, responsive design compatible with different screen sizes">
+            تصميم حديث ومتجاوب مع مختلف أحجام الشاشات
+          </li>
+          <li data-lang-ar="تجربة مستخدم سلسة وسريعة" data-lang-en="Delivering a seamless and high-speed user experience">تجربة مستخدم سلسة وسريعة</li>
+          <li data-lang-ar="تنسيق البيانات بشكل منظم" data-lang-en="Organized data formatting">تنسيق البيانات بشكل منظم</li>
+          <li data-lang-ar="تصميم مودرن وفلات يعكس البساطة والاناقة" data-lang-en="A modern, flat design that reflects simplicity and elegance">
+            تصميم مودرن وفلات يعكس البساطة والأناقة
+          </li>
+          <li data-lang-ar="واجهة مستخدم سهلة وواضحة للتصفح والشراء" data-lang-en="A clear and user-friendly interface for browsing and purchasing">
+            واجهة مستخدم سهلة وواضحة للتصفح والشراء
+          </li>
+          <li data-lang-ar="  متجاوب مع جميع الشاشات (موبايل، تابلت، لابتوب)" data-lang-en="Fully responsive across all devices (mobile, tablet, and laptop)">
+            متجاوب مع جميع الشاشات (موبايل، تابلت، لابتوب)
+          </li>
+          <li data-lang-ar="  إمكانية التوسع وإضافة ميزات مستقبلية بسهولة" data-lang-en="Easily scalable with support for adding future features">
+            إمكانية التوسع وإضافة ميزات مستقبلية بسهولة
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a href="https://walaarafiq.github.io/Lunara/" class="btn btn-hero" data-lang-ar="زيارة المشروع" data-lang-en="visit project">زيارة المشروع</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-lang-ar="إغلاق" data-lang-en="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Project 2 Modal -->
+<div class="modal fade" id="project2Modal" tabindex="-1" aria-labelledby="project2ModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title" id="project2ModalLabel">مشروع 2</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Carousel -->
+        <div id="project2Carousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/1.png" class="d-block w-100" alt="صورة 1">
+            </div>
+            <div class="carousel-item">
+              <img src="images/2.png" class="d-block w-100" alt="صورة 2">
+            </div>
+            <div class="carousel-item">
+              <img src="images/3.png" class="d-block w-100" alt="صورة 3">
+            </div>
+            <div class="carousel-item">
+              <img src="images/4.png" class="d-block w-100" alt="صورة 4">
+            </div>
+            <div class="carousel-item">
+              <img src="images/5.png" class="d-block w-100" alt="صورة 5">
+            </div>
+            <div class="carousel-item">
+              <img src="images/6.png" class="d-block w-100" alt="صورة 6">
+            </div>
+            <div class="carousel-item">
+              <img src="images/7.png" class="d-block w-100" alt="صورة 7">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#project2Carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#project2Carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <h5 style="color: #ff6f61;" data-lang-ar="متجر ملابس" data-lang-en="clothes store">متجر ملابس</h5>
+        <p data-lang-ar="SnowChic هو موقع متجر إلكتروني مخصص لبيع الملابس الشتوية النسائية، صممته بواجهة بسيطة
+        ، حديثة، وسهلة الاستخدام ليمنح تجربة تسوق سلسة للزوار" data-lang-en="
+SnowChic is an e-commerce website dedicated to selling women’s winter clothing. 
+I designed it with a simple, modern, and user-friendly interface to provide visitors with a smooth shopping experience.
+">
+          SnowChic هو موقع متجر إلكتروني مخصص لبيع الملابس الشتوية النسائية، صممته بواجهة بسيطة، حديثة، وسهلة الاستخدام ليمنح تجربة تسوق سلسة للزوار
+        </p>
+        <ul>
+          <li>HTML، CSS</li>
+          <li>Bootstrap Library</li>
+          <li>JavaScript </li>
+        </ul>
+         <p style="color: #ff6f61;" data-lang-ar="الوظائف الرئيسية" data-lang-en="Core features">الوظائف الرئيسية:</p>
+        <ul>
+          <li data-lang-ar="عرض المنتجات" data-lang-en="show products">عرض المنتجات</li>
+          <li data-lang-ar="التصفح السهل" data-lang-en="Easy browsing">التصفح السهل</li>
+          <li data-lang-ar="" data-lang-en="An organized user interface with easy navigation between different sections">واجهة مستخدم منظمة وسهلة التنقل بين الأقسام المختلفة</li>
+          <li data-lang-ar="تصميم حديث" data-lang-en="Modern Flat">تصميم حديث</li>
+        </ul>
+
+        <p style="color: #ff6f61;" data-lang-ar="مميزات المشروع" data-lang-en="Project features">مميزات المشروع:</p>
+        <ul>
+          <li data-lang-ar=" تصميم حديث ومتجاوب مع مختلف أحجام الشاشات" data-lang-en="A modern, responsive design compatible with different screen sizes">
+            تصميم حديث ومتجاوب مع مختلف أحجام الشاشات
+          </li>
+          <li data-lang-ar="تجربة مستخدم سلسة وسريعة" data-lang-en="Delivering a seamless and high-speed user experience">تجربة مستخدم سلسة وسريعة</li>
+          <li data-lang-ar="تنسيق البيانات بشكل منظم" data-lang-en="Organized data formatting">تنسيق البيانات بشكل منظم</li>
+          <li data-lang-ar="تصميم مودرن وفلات يعكس البساطة والاناقة" data-lang-en="A modern, flat design that reflects simplicity and elegance">
+            تصميم مودرن وفلات يعكس البساطة والأناقة
+          </li>
+          <li data-lang-ar="واجهة مستخدم سهلة وواضحة للتصفح والشراء" data-lang-en="A clear and user-friendly interface for browsing and purchasing">
+            واجهة مستخدم سهلة وواضحة للتصفح والشراء
+          </li>
+          <li data-lang-ar="  متجاوب مع جميع الشاشات (موبايل، تابلت، لابتوب)" data-lang-en="Fully responsive across all devices (mobile, tablet, and laptop)">
+            متجاوب مع جميع الشاشات (موبايل، تابلت، لابتوب)
+          </li>
+          <li data-lang-ar="  إمكانية التوسع وإضافة ميزات مستقبلية بسهولة" data-lang-en="Easily scalable with support for adding future features">
+            إمكانية التوسع وإضافة ميزات مستقبلية بسهولة
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a href="https://walaarafiq.github.io/snowChic/" class="btn btn-hero" data-lang-ar="زيارة المشروع" data-lang-en="visit project">زيارة المشروع</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-lang-ar="إغلاق" data-lang-en="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Project 3 Modal -->
+<div class="modal fade" id="project3Modal" tabindex="-1" aria-labelledby="project3ModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title" id="project3ModalLabel">مشروع 3</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Carousel -->
+        <div id="project3Carousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="images/11.png" class="d-block w-100" alt="صورة 1">
+            </div>
+            <div class="carousel-item">
+              <img src="images/222.png" class="d-block w-100" alt="صورة 2">
+            </div>
+            <div class="carousel-item">
+              <img src="images/333.png" class="d-block w-100" alt="صورة 3">
+            </div>
+            <div class="carousel-item">
+              <img src="images/444.png" class="d-block w-100" alt="صورة 4">
+            </div>
+            <div class="carousel-item">
+              <img src="images/555.png" class="d-block w-100" alt="صورة 5">
+            </div>
+             <div class="carousel-item active">
+              <img src="images/666.png" class="d-block w-100" alt="صورة6">
+            </div>
+             <div class="carousel-item active">
+              <img src="images/777.png" class="d-block w-100" alt="صورة 7">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#project3Carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#project3Carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <h5 style="color: #ff6f61;" data-lang-ar="لوحة تحكم" data-lang-en="Dashboard">لوحة تحكم</h5>
+        <p data-lang-ar="واجهة مستخدم سهلة الاستخدام لعرض البيانات وإدارتها بطريقة منظمة،
+         مع إمكانية متابعة الإحصائيات بشكل تفاعلي وسريع"
+         data-lang-en="A user-friendly interface for displaying and managing data 
+        in an organized way, with the ability to track statistics interactively and quickly.">
+        واجهة مستخدم سهلة الاستخدام لعرض البيانات وإدارتها بطريقة منظمة، مع إمكانية متابعة الإحصائيات بشكل تفاعلي وسريع
+      </p>
+        <ul>
+          <li>HTML، CSS، JavaScript</li>
+          <li>Bootstrap Library</li>
+          <li data-lang-ar="جداول بيانات وأيقونات" data-lang-en="data tables and icons">جداول بيانات وأيقونات</li>
+        </ul>
+        <p style="color: #ff6f61;" data-lang-ar="الوظائف الرئيسية" data-lang-en="Core features">الوظائف الرئيسية:</p>
+        <ul>
+          <li data-lang-ar="عرض إحصائيات ورسوم بيانية بطريقة تفاعلية" data-lang-en="Interactive display of statistics and charts">
+            عرض إحصائيات ورسوم بيانية بطريقة تفاعلية
+          </li>
+          <li data-lang-ar="إدارة البيانات مثل الإضافة، الحذف، والتعديل (اعتمادًا على المشروع)" data-lang-en="Manage data with options to add, delete, and edit, 
+            based on project requirements">
+            إدارة البيانات مثل الإضافة، الحذف، والتعديل (اعتمادًا على المشروع)
+          </li>
+          <li data-lang-ar=" واجهة مستخدم منظمة وسهلة التنقل بين الأقسام المختلفة" data-lang-en="A well-structured user interface with intuitive navigation across sections">
+            واجهة مستخدم منظمة وسهلة التنقل بين الأقسام المختلفة
+          </li>
+        </ul>
+
+        <p style="color: #ff6f61;" data-lang-ar="مميزات المشروع" data-lang-en="Project features">مميزات المشروع:</p>
+        <ul>
+          <li data-lang-ar="تصميم حديث ومتجاوب مع مختلف أحجام الشاشات" data-lang-en="Modern and fully responsive design across all screen sizes">
+            تصميم حديث ومتجاوب مع مختلف أحجام الشاشات
+          </li>
+          <li data-lang-ar="تجربة مستخدم سلسة وسريعة" data-lang-en="Delivering a seamless and high-speed user experience">
+            تجربة مستخدم سلسة وسريعة
+          </li>
+          <li data-lang-ar="إمكانية التوسع وإضافة ميزات مستقبلية بسهولة" data-lang-en="Easily scalable, supporting the addition of future features">
+            إمكانية التوسع وإضافة ميزات مستقبلية بسهولة
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a href="https://walaarafiq.github.io/FinanceHub/index.html" class="btn btn-hero" data-lang-ar="زيارة المشروع" data-lang-en="visit project">زيارة المشروع</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-lang-ar="إغلاق" data-lang-en="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Skills Section -->
+<section id="skills">
+<div class="container">
+<h2 data-lang-ar="مهاراتي" data-lang-en="Skills" data-aos="fade-up">مهاراتي</h2>
+<div class="d-flex flex-wrap justify-content-center mt-4">
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="100">
+<i class="fa-brands fa-html5 fa-2x"></i>
+<p data-lang-ar="HTML & CSS" data-lang-en="HTML & CSS">HTML & CSS</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="200">
+<i class="fa-brands fa-bootstrap fa-2x"></i>
+<p data-lang-ar="Bootstrap" data-lang-en="Bootstrap">Bootstrap</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="300">
+<i class="fa-brands fa-js fa-2x"></i>
+<p data-lang-ar="JavaScript" data-lang-en="JavaScript">JavaScript</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="400">
+<i class="fa-brands fa-vuejs fa-2x"></i>
+<p data-lang-ar="Vue.js / Vuetify" data-lang-en="Vue.js / Vuetify">Vue.js / Vuetify</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="500">
+<i class="fa-solid fa-database fa-2x"></i>
+<p data-lang-ar="إدخال بيانات" data-lang-en="Data Entry">Data Entry</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="600">
+<i class="fa-solid fa-file-lines fa-2x"></i>
+<p data-lang-ar="Microsoft Office" data-lang-en="Microsoft Office">Microsoft Office</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="700">
+<i class="fa-solid fa-database fa-2x"></i>
+<p data-lang-ar="SQL" data-lang-en="SQL">SQL</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="400">
+<i class="fas fa-palette fa-2x"></i>
+<p data-lang-ar="تصميم واجهات" data-lang-en="UI/UX design">UI/UX design</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="400">
+<i class="fab fa-java fa-2x"></i>
+<p data-lang-ar="Java" data-lang-en="Java">Java</p>
+</div>
+<div class="skill-badge" data-aos="fade-up" data-aos-delay="400">
+<i class="fas fa-project-diagram fa-2x"></i>
+<p data-lang-ar="API's" data-lang-en="API's">reset API's</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5 text-light" style="background-color: #1c1c1c;">
+<div class="container">
+<div class="text-center mb-5">
+<h2 class="fw-bold" data-lang-ar="تواصل معي" data-lang-en="Contact Me">تواصل معي</h2>
+<p class="custom-grey" data-lang-ar="اختر الطريقة الأنسب للتواصل معي" data-lang-en="Choose the best way to contact me">اختر الطريقة الأنسب للتواصل معي</p>
+</div>
+<div class="row justify-content-center g-4">
+<div class="col-md-4">
+<div class="p-4 text-center rounded shadow-lg h-100" style="background-color: #2b2b2b;">
+<i class="fab fa-whatsapp fa-3x text-success mb-3"></i>
+<h5 class="fw-bold" data-lang-ar="واتساب" data-lang-en="WhatsApp">واتساب</h5>
+<p class="custom-grey" data-lang-ar="تواصل معي عبر الواتساب" data-lang-en="Contact me via WhatsApp">تواصل معي عبر الواتساب</p>
+<p>+972 59 5282790</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="p-4 text-center rounded shadow-lg h-100" style="background-color: #2b2b2b;">
+<i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+<h5 class="fw-bold" data-lang-ar="البريد الإلكتروني" data-lang-en="Email">البريد الإلكتروني</h5>
+<p class="custom-grey" data-lang-ar="أرسل لي رسالة عبر البريد" data-lang-en="Send me an email">أرسل لي رسالة عبر البريد</p>
+<p>walaarafiq1999@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#111; color:#fff; padding:40px 20px;">
+<div class="container text-center">
+<h3 style="color:#ff6f61; margin-bottom:20px;" data-lang-ar="ولاء رفيق عايش" data-lang-en="Walaa Rafiq Ayesh">ولاء رفيق عايش</h3>
+<div class="mb-3">
+<a href="#hero" style="color:#fff; margin:0 10px; text-decoration:none;" data-lang-ar="الرئيسية" data-lang-en="Home">الرئيسية</a>|
+<a href="#about" style="color:#fff; margin:0 10px; text-decoration:none;" data-lang-ar="عنّي" data-lang-en="About">عنّي</a>|
+<a href="#projects" style="color:#fff; margin:0 10px; text-decoration:none;" data-lang-ar="مشاريعي" data-lang-en="Projects">مشاريعي</a>|
+<a href="#skills" style="color:#fff; margin:0 10px; text-decoration:none;" data-lang-ar="مهاراتي" data-lang-en="Skills">مهاراتي</a>|
+<a href="#contact" style="color:#fff; margin:0 10px; text-decoration:none;" data-lang-ar="تواصل معي" data-lang-en="Contact">تواصل معي</a>
+</div>
+<div class="mb-3">
+<a href="#" style="color:#ff6f61; margin:0 8px; font-size:1.2rem;"><i class="fab fa-linkedin"></i></a>
+<a href="#" style="color:#ff6f61; margin:0 8px; font-size:1.2rem;"><i class="fab fa-github"></i></a>
+<a href="#" style="color:#ff6f61; margin:0 8px; font-size:1.2rem;"><i class="fab fa-twitter"></i></a>
+</div>
+<p style="color:#aaa; font-size:0.85rem;" data-lang-ar="جميع الحقوق محفوظة © 2025 ولاء رفيق عايش" data-lang-en="All rights reserved © 2025 Walaa Rafiq Ayesh">جميع الحقوق محفوظة © 2025 ولاء رفيق عايش</p>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+const canvas = document.getElementById('galaxy');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+// إنشاء النجوم
+for (let i = 0; i < 200; i++) {
+  stars.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.5,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3
+  });
+}
+
+// تحديث حجم canvas عند تغيير حجم النافذة
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+function animate() {
+  ctx.fillStyle = '#0b0c10';
+  ctx.fillRect(0,0,width,height);
+  
+  for(let star of stars){
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI*2);
+    ctx.fillStyle = 'white';
+    ctx.fill();
+
+    star.x += star.dx;
+    star.y += star.dy;
+
+    if(star.x < 0 || star.x > width) star.dx = -star.dx;
+    if(star.y < 0 || star.y > height) star.dy = -star.dy;
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+<script>
+const typingEl = document.getElementById('typing');
+let typingTimer = null;
+let typingRunId = 0;
+let isArTyping = true;
+
+// تأثير الكتابة
+function typeWriter(text, speed = 70) {
+  typingRunId++;
+  const runId = typingRunId;
+  clearTimeout(typingTimer);
+  typingEl.textContent = '';   // 🟢 تنظيف النص قبل البدء
+  let i = 0;
+
+  function step() {
+    if (runId !== typingRunId) return; // لو تبدلت اللغة أوقف القديم
+    if (i < text.length) {
+      typingEl.textContent += text.charAt(i);
+      i++;
+      typingTimer = setTimeout(step, speed);
+    }
+  }
+  step();
+}
+
+// استدعاء أولي
+function applyTypingForCurrentLang() {
+  const txt = isArTyping ? typingEl.dataset.langAr : typingEl.dataset.langEn;
+  typingEl.setAttribute('dir', isArTyping ? 'rtl' : 'ltr');
+  typeWriter(txt);
+}
+applyTypingForCurrentLang();
+
+// زر تبديل اللغة (لجملة الترحيب فقط)
+document.getElementById("toggle-lang").addEventListener("click", ()=>{
+  isArTyping = !isArTyping;
+  applyTypingForCurrentLang();
+});
+</script>
+
+
+<script>
+AOS.init({ duration:1000, once:true });
+
+// Smooth scroll
+document.querySelectorAll('a.nav-link').forEach(anchor=>{
+  anchor.addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Dynamic Hero Text
+const heroTextsAr = ["مهندسة حاسوب"," Front-End مطوّرة واجهات ويب","مدخلة بيانات","UI/UX مصممة"];
+const heroTextsEn = ["Computer Engineer","Front-end Web Developer","Data Entry Specialist","UI/UX Designer"];
+let index = 0;
+const dynamicText = document.getElementById("dynamic-text");
+let isAr = true;
+function changeText(){
+  dynamicText.style.opacity = 0;
+  setTimeout(()=>{
+    dynamicText.textContent = isAr ? heroTextsAr[index] : heroTextsEn[index];
+    dynamicText.style.opacity = 1;
+    index = (index+1)%heroTextsAr.length;
+  },300);
+}
+changeText();
+setInterval(changeText, 2500);
+
+// Language Toggle
+// Language Toggle
+const toggleLang = document.getElementById("toggle-lang");
+toggleLang.addEventListener("click", ()=>{
+  isAr = !isAr;
+  document.documentElement.dir = isAr ? "rtl" : "ltr";
+  document.documentElement.lang = isAr ? "ar" : "en";
+
+  document.querySelectorAll("[data-lang-ar]").forEach(el=>{
+    if(el.id === "typing") return; // 🛑 استثناء جملة الترحيب
+    el.style.opacity = 0;
+    setTimeout(()=>{
+      el.textContent = isAr ? el.dataset.langAr : el.dataset.langEn;
+      el.style.opacity = 1;
+    },200);
+  });
+
+  toggleLang.textContent = isAr ? "EN" : "AR";
+
+  // 🟢 استدعاء تحديث خاص بجملة الترحيب
+  isArTyping = isAr;
+  applyTypingForCurrentLang();
+});
+
+</script>
+</body>
+</html>
